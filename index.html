@@ -454,6 +454,7 @@
 
   <script>
     const TARGET_RENT = 1850;
+    const APPS_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
 
     const displayRent = document.getElementById("displayRent");
     const incomeInput = document.getElementById("monthlyIncome");
@@ -462,8 +463,14 @@
     const outputPanel = document.getElementById("outputPanel");
     const summaryOutput = document.getElementById("summaryOutput");
     const copyBtn = document.getElementById("copyBtn");
-    const emailBtn = document.getElementById("emailBtn");
     const clearBtn = document.getElementById("clearBtn");
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    // Hide the old mailto button if present so applicants only use direct submission
+    const oldEmailBtn = document.getElementById("emailBtn");
+    if (oldEmailBtn) {
+      oldEmailBtn.style.display = "none";
+    }
 
     displayRent.textContent = `$${TARGET_RENT.toLocaleString()} / mo`;
 
@@ -486,7 +493,7 @@
 
     incomeInput.addEventListener("input", updateIncomeRatio);
 
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
 
       const fullName = document.getElementById("fullName").value.trim();
@@ -497,39 +504,73 @@
       const adults = document.getElementById("adults").value;
       const children = document.getElementById("children").value;
       const pets = document.getElementById("pets").value.trim();
-      const monthlyIncome = Number(document.getElementById("monthlyIncome").value);
+      const monthlyIncomeNum = Number(document.getElementById("monthlyIncome").value);
       const currentHousing = document.getElementById("currentHousing").value;
       const screeningAck = document.getElementById("screeningAck").value;
       const notes = document.getElementById("notes").value.trim() || "None";
 
-      const ratioText = monthlyIncome > 0
-        ? ` (~${(monthlyIncome / TARGET_RENT).toFixed(1)}x rent)`
+      const ratioText = monthlyIncomeNum > 0
+        ? ` (~${(monthlyIncomeNum / TARGET_RENT).toFixed(1)}x rent)`
         : "";
+      const formattedIncome = `$${monthlyIncomeNum.toLocaleString()}${ratioText}`;
+      const occupantsSummary = `${adults} adult(s), ${children} child(ren)`;
 
-      const text = [
-        "RENTAL INQUIRY - SAMER PROPERTY SOLUTIONS LLC",
-        "=============================================",
+      const payload = {
+        fullName,
+        phone,
+        email,
+        moveInDate,
+        leaseTerm,
+        occupants: occupantsSummary,
+        pets,
+        monthlyIncome: formattedIncome,
+        currentHousing,
+        screeningAck,
+        notes
+      };
+
+      const summaryText = [
+        "RENTAL INQUIRY SUBMITTED - SAMER PROPERTY SOLUTIONS LLC",
+        "=======================================================",
         `Applicant Name: ${fullName}`,
         `Phone: ${phone}`,
         `Email: ${email}`,
         `Target Move-In: ${moveInDate}`,
         `Preferred Lease Term: ${leaseTerm}`,
-        `Occupants: ${adults} adult(s), ${children} child(ren)`,
+        `Occupants: ${occupantsSummary}`,
         `Pets: ${pets}`,
-        `Est. Monthly Income: $${monthlyIncome.toLocaleString()}${ratioText}`,
+        `Est. Monthly Income: ${formattedIncome}`,
         `Current Housing: ${currentHousing}`,
         `Screening Readiness: ${screeningAck}`,
         `Notes / Tour Times: ${notes}`
       ].join("\n");
 
-      summaryOutput.textContent = text;
-      outputPanel.style.display = "block";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
 
-      const subject = encodeURIComponent(`Rental Inquiry: ${fullName} (Move-in ${moveInDate})`);
-      const body = encodeURIComponent(text);
-      emailBtn.href = `mailto:samerpropertykc@gmail.com?subject=${subject}&body=${body}`;
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
 
-      outputPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        summaryOutput.textContent = summaryText;
+        outputPanel.querySelector("h2").textContent = "Inquiry Submitted";
+        outputPanel.querySelector("p").textContent =
+          "Your details have been sent to Samer Property Solutions LLC. Here is a copy for your records:";
+        outputPanel.style.display = "block";
+        form.reset();
+        ratioMsg.className = "ratio-pill";
+        ratioMsg.textContent = "";
+        outputPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (err) {
+        alert("There was a network issue sending your inquiry. Please call (816) 591-0770 or email samerpropertykc@gmail.com.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Create Inquiry Summary";
+      }
     });
 
     copyBtn.addEventListener("click", async function () {
