@@ -1,0 +1,1014 @@
+Conversation with Gemini
+rephrase
+Here are a few ways to rephrase that intro message for Samer Property Solutions LLC, depending on the tone you want for your contact form:
+
+Warm & Professional (Closest to your original)
+Thanks for reaching out to Samer Property Solutions LLC! Fill out the quick form below with a few details about what you need, and we'll get back to you promptly.
+
+Direct & Service-Focused
+Need help with exterior property care or maintenance? Complete the contact form below and our team will follow up with you right away.
+
+Short & Clean
+Thanks for contacting us! Share your info below and we'll be in touch soon.
+
+Custom Question Idea for Your Form
+Since you're already collecting Name, Phone number, and Email, adding one quick custom question can save you time on the callback:
+
+"What exterior service or property address are you inquiring about?"
+
+this is a facebook contact form, i want to list our rental property here.  so how do we tailor this for that.  
+Since you're using this contact form to field inquiries for your rental property rather than general exterior maintenance leads, swap out the generic service intro and add a few screening questions to filter serious prospective tenants.
+
+1. Rephrased Intro Messages (Rental-Focused)
+Welcoming & Clear:
+
+Interested in making this rental home your next place? Fill out the form below to request details, availability, or a tour, and we'll get back to you promptly.
+
+Direct & Pre-Screening:
+
+Looking to rent our property? Complete the quick form below with your contact info and move-in details, and we'll follow up with next steps.
+
+Short & Simple:
+
+Interested in renting? Leave your details below and we'll reach out shortly.
+
+2. Custom Questions to Add
+Since Name, Phone number, and Email are already checked on your form, click Add a custom question to capture high-value info upfront:
+
+Target Move-In Date: "What is your ideal move-in date?"
+
+Household / Occupants: "How many people (adults and children) will be living in the home?"
+
+Pets: "Do you have any pets? If so, what type, breed, and weight?"
+
+Income / Readiness: "What is your approximate combined monthly household income, and are you comfortable with a background and credit check?"
+
+3. Quick Setup Tips on This Screen
+Check the Page Category: Your page preview currently lists Property Management Company (samerpropertykc@gmail.com). That works fine for listing a rental, though you may also want to include the property's neighborhood/city (such as Gladstone / North Kansas City) and key highlights in your actual Facebook post or listing description so prospects know the location right away.
+
+Privacy Policy Link: The Your privacy policy (Optional) field can be left blank if you don't have a hosted privacy policy URL yet—it isn't required to click Save form, though you can link a page or website privacy policy later if you add one.
+
+you can't edit the custom questions in facebook.  what are you looking for help with?  is the only question maybe useful.  can we develop a html page to use for the website link, to get the proper intake questions answered?
+Yes—since Facebook locks that built-in custom prompt ("What are you looking for help with?") during Page setup, building a standalone single-file HTML rental intake page is a smart workaround. You can host it for free (such as on GitHub Pages, Netlify Drop, or Vercel) and put that URL in your Facebook Page's Website / Action Button or post link so prospects answer the exact screening questions you actually need.
+
+Rental Intake Questions Worth Including
+Keep the form short enough that people finish it, while gathering enough detail to separate real applicants from casual browsers:
+
+Contact basics: Full Name, Phone Number, Email Address
+
+Desired move-in date: Target date or window
+
+Household size: Number of adults and children who will occupy the home
+
+Pets: Type, breed, and weight (or "No pets")
+
+Monthly household income: Approximate combined gross monthly income
+
+Screening readiness: Confirmation that applicants are comfortable with credit, background, and income verification
+
+Notes / questions: Optional open box for tour timing or context
+
+Single-File HTML Rental Intake Page
+Below is a clean, self-contained HTML page styled for Samer Property Solutions LLC (samerpropertykc@gmail.com / +18165910770). Right now, clicking Submit Rental Inquiry formats a clean summary you can copy with one click or send via mailto:—and you can easily wire the handleSubmit function to a webhook, Google Apps Script endpoint, or Formspree later if you want submissions saved automatically.
+
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rental Application & Inquiry | Samer Property Solutions LLC</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #182026;
+      --muted: #556270;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --border: #d5dce3;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: #b91c1c;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid rgba(29, 78, 216, 0.25);
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text);
+    }
+
+    .summary-box {
+      display: none;
+      margin-top: 24px;
+      padding: 18px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: 10px;
+      color: var(--success-text);
+    }
+
+    .summary-box h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      margin: 12px 0;
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="eyebrow">Samer Property Solutions LLC</div>
+      <h1>Rental Property Pre-Screening & Inquiry</h1>
+      <p class="subtitle">
+        Complete the details below so we can follow up with availability, qualifying criteria, and tour times.
+      </p>
+    </header>
+
+    <form id="rentalForm">
+      <div class="grid">
+        <div class="field">
+          <label for="fullName">Full Name <span class="req">*</span></label>
+          <input id="fullName" name="fullName" type="text" required placeholder="Jane Doe" />
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number <span class="req">*</span></label>
+          <input id="phone" name="phone" type="tel" required placeholder="(816) 555-0199" />
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address <span class="req">*</span></label>
+          <input id="email" name="email" type="email" required placeholder="jane@example.com" />
+        </div>
+
+        <div class="field">
+          <label for="moveInDate">Target Move-In Date <span class="req">*</span></label>
+          <input id="moveInDate" name="moveInDate" type="date" required />
+        </div>
+
+        <div class="field">
+          <label for="occupants">Total Occupants (Adults & Children) <span class="req">*</span></label>
+          <input id="occupants" name="occupants" type="text" required placeholder="e.g., 2 adults, 1 child" />
+        </div>
+
+        <div class="field">
+          <label for="monthlyIncome">Approx. Combined Monthly Income <span class="req">*</span></label>
+          <input id="monthlyIncome" name="monthlyIncome" type="text" required placeholder="e.g., $5,400/month before tax" />
+        </div>
+
+        <div class="field full">
+          <label for="pets">Pets (Type, Breed & Weight) <span class="req">*</span></label>
+          <input id="pets" name="pets" type="text" required placeholder="None, or list type, breed, and approximate weight" />
+        </div>
+
+        <div class="field full">
+          <label for="screeningReady">Credit, Background & Income Verification <span class="req">*</span></label>
+          <select id="screeningReady" name="screeningReady" required>
+            <option value="">Select an option...</option>
+            <option value="Yes, comfortable with credit, background, and income checks">Yes, all adult applicants are comfortable with these checks</option>
+            <option value="Have questions about qualifying criteria first">I have questions about qualifying criteria first</option>
+          </select>
+          <span class="hint">All adult occupants 18+ typically complete application and screening prior to lease signing.</span>
+        </div>
+
+        <div class="field full">
+          <label for="notes">Preferred Tour Times or Additional Notes</label>
+          <textarea id="notes" name="notes" placeholder="Share days/times you're available for a showing, lease length preferences, or questions..."></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">Generate Inquiry Summary</button>
+        <button type="reset" class="btn-secondary" id="resetBtn">Clear Form</button>
+      </div>
+    </form>
+
+    <section class="summary-box" id="summaryBox" aria-live="polite">
+      <h2>Inquiry Ready to Send</h2>
+      <p>Copy this summary or open your email app to send it directly to Samer Property Solutions LLC.</p>
+      <pre id="summaryText"></pre>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="copyBtn">Copy Summary</button>
+        <a id="mailtoLink" href="#" style="text-decoration: none;">
+          <button type="button" class="btn-secondary">Open in Email App</button>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Questions? Contact <strong>Samer Property Solutions LLC</strong> &bull;
+      <a href="mailto:samerpropertykc@gmail.com">samerpropertykc@gmail.com</a> &bull;
+      <a href="tel:+18165910770">(816) 591-0770</a>
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("rentalForm");
+    const summaryBox = document.getElementById("summaryBox");
+    const summaryText = document.getElementById("summaryText");
+    const copyBtn = document.getElementById("copyBtn");
+    const mailtoLink = document.getElementById("mailtoLink");
+    const resetBtn = document.getElementById("resetBtn");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const data = {
+        fullName: document.getElementById("fullName").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        moveInDate: document.getElementById("moveInDate").value,
+        occupants: document.getElementById("occupants").value.trim(),
+        monthlyIncome: document.getElementById("monthlyIncome").value.trim(),
+        pets: document.getElementById("pets").value.trim(),
+        screeningReady: document.getElementById("screeningReady").value,
+        notes: document.getElementById("notes").value.trim() || "None"
+      };
+
+      const formatted = [
+        "RENTAL INQUIRY - SAMER PROPERTY SOLUTIONS LLC",
+        "-------------------------------------------",
+        `Name: ${data.fullName}`,
+        `Phone: ${data.phone}`,
+        `Email: ${data.email}`,
+        `Target Move-In Date: ${data.moveInDate}`,
+        `Occupants: ${data.occupants}`,
+        `Monthly Income: ${data.monthlyIncome}`,
+        `Pets: ${data.pets}`,
+        `Screening Readiness: ${data.screeningReady}`,
+        `Notes / Tour Availability: ${data.notes}`
+      ].join("\n");
+
+      summaryText.textContent = formatted;
+      summaryBox.style.display = "block";
+
+      const subject = encodeURIComponent(`Rental Inquiry: ${data.fullName} (Move-in ${data.moveInDate})`);
+      const body = encodeURIComponent(formatted);
+      mailtoLink.href = `mailto:samerpropertykc@gmail.com?subject=${subject}&body=${body}`;
+
+      summaryBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    copyBtn.addEventListener("click", async function () {
+      try {
+        await navigator.clipboard.writeText(summaryText.textContent);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy Summary";
+        }, 2000);
+      } catch {
+        copyBtn.textContent = "Select text above to copy";
+      }
+    });
+
+    resetBtn.addEventListener("click", function () {
+      summaryBox.style.display = "none";
+    });
+  </script>
+</body>
+</html>
+How to Put This Live Quickly
+Save the code above as index.html.
+
+Upload it to a free static host (such as Netlify Drop by dragging the folder/file into the browser, or a GitHub Pages repo).
+
+Grab the resulting https://... URL and add it to your Facebook Page / listing link so visitors land on your custom intake form instead of fighting Facebook's rigid contact form builder.
+
+develop me the page please
+Here is a complete, ready-to-use rental intake page (rental-intake.html) tailored for Samer Property Solutions LLC (samerpropertykc@gmail.com / (816) 591-0770) so you can link it from your Facebook Page's Add website link action button or listing posts.
+
+It includes a quick property overview bar at the top, structured tenant pre-screening questions, automatic monthly rent-to-income ratio feedback, and one-click summary copying or mailto: launch.
+
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rental Property Inquiry & Pre-Screening | Samer Property Solutions LLC</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 28px 28px 24px;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 15px;
+      max-width: 620px;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 18px 28px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .highlight-item {
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .highlight-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .highlight-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    form {
+      padding: 28px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      color: var(--text);
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: #dc2626;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .help {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .ratio-pill {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .ratio-ok {
+      display: block;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .ratio-warn {
+      display: block;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    button,
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .output {
+      display: none;
+      margin: 0 28px 28px;
+      padding: 20px;
+      border-radius: 12px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .output h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .output p {
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+
+    pre {
+      margin: 0 0 14px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      color: var(--text);
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      form,
+      .output {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card">
+      <header class="hero">
+        <div class="brand-tag">Samer Property Solutions LLC</div>
+        <h1>Rental Property Pre-Screening & Inquiry</h1>
+        <p>
+          Answer a few quick questions below so we can share availability, qualifying guidelines, and showing times.
+        </p>
+      </header>
+
+      <div class="highlights">
+        <div class="highlight-item">
+          <div class="highlight-label">Target Monthly Rent</div>
+          <div class="highlight-val" id="displayRent">$1,850 / mo</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-label">Income Guideline</div>
+          <div class="highlight-val">~3x Monthly Rent</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-label">Screening</div>
+          <div class="highlight-val">Credit, Background & Income</div>
+        </div>
+      </div>
+
+      <form id="intakeForm">
+        <div class="section-title">1. Contact Information</div>
+        <div class="grid">
+          <div class="field">
+            <label for="fullName">Full Name <span class="req">*</span></label>
+            <input id="fullName" name="fullName" type="text" required placeholder="First and last name" />
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" required placeholder="(816) 555-0142" />
+          </div>
+
+          <div class="field span-2">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input id="email" name="email" type="email" required placeholder="name@example.com" />
+          </div>
+        </div>
+
+        <div class="section-title">2. Move-In & Household Details</div>
+        <div class="grid">
+          <div class="field">
+            <label for="moveInDate">Desired Move-In Date <span class="req">*</span></label>
+            <input id="moveInDate" name="moveInDate" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="leaseTerm">Preferred Lease Term <span class="req">*</span></label>
+            <select id="leaseTerm" name="leaseTerm" required>
+              <option value="">Select lease length...</option>
+              <option value="12 months">12 months</option>
+              <option value="18 months">18 months</option>
+              <option value="24 months">24 months</option>
+              <option value="Flexible / Not sure yet">Flexible / Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="adults">Adults (18+) Living in Home <span class="req">*</span></label>
+            <input id="adults" name="adults" type="number" min="1" max="10" required placeholder="e.g., 2" />
+          </div>
+
+          <div class="field">
+            <label for="children">Children / Under 18 <span class="req">*</span></label>
+            <input id="children" name="children" type="number" min="0" max="10" required placeholder="e.g., 0" />
+          </div>
+
+          <div class="field span-2">
+            <label for="pets">Pets (Type, Breed, Age & Weight) <span class="req">*</span></label>
+            <input id="pets" name="pets" type="text" required placeholder="Write 'No pets', or list type, breed, age, and weight" />
+          </div>
+        </div>
+
+        <div class="section-title">3. Income & Screening Readiness</div>
+        <div class="grid">
+          <div class="field">
+            <label for="monthlyIncome">Approx. Combined Monthly Income ($) <span class="req">*</span></label>
+            <input id="monthlyIncome" name="monthlyIncome" type="number" min="0" step="50" required placeholder="e.g., 5550" />
+            <span class="help">Gross (before-tax) combined monthly income across applicants.</span>
+            <div id="incomeRatioMsg" class="ratio-pill" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="currentHousing">Current Housing Situation <span class="req">*</span></label>
+            <select id="currentHousing" name="currentHousing" required>
+              <option value="">Select current status...</option>
+              <option value="Currently renting (lease ending soon)">Currently renting (lease ending soon)</option>
+              <option value="Currently renting (month-to-month)">Currently renting (month-to-month)</option>
+              <option value="Selling or leaving current home">Selling or leaving current home</option>
+              <option value="Relocating to the area">Relocating to the area</option>
+            </select>
+          </div>
+
+          <div class="field span-2">
+            <label for="screeningAck">Credit, Background, Eviction & Income Verification <span class="req">*</span></label>
+            <select id="screeningAck" name="screeningAck" required>
+              <option value="">Select an option...</option>
+              <option value="Yes - comfortable with credit, background, and income verification">Yes — adult applicants (18+) are comfortable completing screening</option>
+              <option value="Need details on qualifying criteria before applying">I would like to review qualifying requirements first</option>
+            </select>
+          </div>
+
+          <div class="field span-2">
+            <label for="notes">Showing Availability, Questions, or Notes</label>
+            <textarea id="notes" name="notes" placeholder="Let us know days/times that work for a tour, or any questions about the home..."></textarea>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">Create Inquiry Summary</button>
+          <button type="reset" class="btn-secondary" id="clearBtn">Clear Form</button>
+        </div>
+      </form>
+
+      <section class="output" id="outputPanel" aria-live="polite">
+        <h2>Inquiry Summary Ready</h2>
+        <p>Copy the text below or click <strong>Send via Email</strong> to send it straight to Samer Property Solutions LLC.</p>
+        <pre id="summaryOutput"></pre>
+        <div class="btn-row" style="margin-top: 0;">
+          <button type="button" class="btn-primary" id="copyBtn">Copy Summary</button>
+          <a id="emailBtn" class="btn-link btn-secondary" href="#">Send via Email</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>Samer Property Solutions LLC</strong> &bull;
+      <a href="mailto:samerpropertykc@gmail.com">samerpropertykc@gmail.com</a> &bull;
+      <a href="tel:+18165910770">(816) 591-0770</a>
+    </footer>
+  </div>
+
+  <script>
+    // Update TARGET_RENT anytime to match your listing price
+    const TARGET_RENT = 1850;
+
+    const displayRent = document.getElementById("displayRent");
+    const incomeInput = document.getElementById("monthlyIncome");
+    const ratioMsg = document.getElementById("incomeRatioMsg");
+    const form = document.getElementById("intakeForm");
+    const outputPanel = document.getElementById("outputPanel");
+    const summaryOutput = document.getElementById("summaryOutput");
+    const copyBtn = document.getElementById("copyBtn");
+    const emailBtn = document.getElementById("emailBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    displayRent.textContent = `$${TARGET_RENT.toLocaleString()} / mo`;
+
+    function updateIncomeRatio() {
+      const val = parseFloat(incomeInput.value);
+      if (!val || val <= 0) {
+        ratioMsg.className = "ratio-pill";
+        ratioMsg.textContent = "";
+        return;
+      }
+      const ratio = val / TARGET_RENT;
+      if (ratio >= 3) {
+        ratioMsg.className = "ratio-pill ratio-ok";
+        ratioMsg.textContent = `Income-to-rent ratio: ~${ratio.toFixed(1)}x monthly rent (meets 3x guideline)`;
+      } else {
+        ratioMsg.className = "ratio-pill ratio-warn";
+        ratioMsg.textContent = `Income-to-rent ratio: ~${ratio.toFixed(1)}x monthly rent (below 3x guideline — note any co-applicants or savings in notes)`;
+      }
+    }
+
+    incomeInput.addEventListener("input", updateIncomeRatio);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const moveInDate = document.getElementById("moveInDate").value;
+      const leaseTerm = document.getElementById("leaseTerm").value;
+      const adults = document.getElementById("adults").value;
+      const children = document.getElementById("children").value;
+      const pets = document.getElementById("pets").value.trim();
+      const monthlyIncome = Number(document.getElementById("monthlyIncome").value);
+      const currentHousing = document.getElementById("currentHousing").value;
+      const screeningAck = document.getElementById("screeningAck").value;
+      const notes = document.getElementById("notes").value.trim() || "None";
+
+      const ratioText = monthlyIncome > 0
+        ? ` (~${(monthlyIncome / TARGET_RENT).toFixed(1)}x rent)`
+        : "";
+
+      const text = [
+        "RENTAL INQUIRY - SAMER PROPERTY SOLUTIONS LLC",
+        "=============================================",
+        `Applicant Name: ${fullName}`,
+        `Phone: ${phone}`,
+        `Email: ${email}`,
+        `Target Move-In: ${moveInDate}`,
+        `Preferred Lease Term: ${leaseTerm}`,
+        `Occupants: ${adults} adult(s), ${children} child(ren)`,
+        `Pets: ${pets}`,
+        `Est. Monthly Income: $${monthlyIncome.toLocaleString()}${ratioText}`,
+        `Current Housing: ${currentHousing}`,
+        `Screening Readiness: ${screeningAck}`,
+        `Notes / Tour Times: ${notes}`
+      ].join("\n");
+
+      summaryOutput.textContent = text;
+      outputPanel.style.display = "block";
+
+      const subject = encodeURIComponent(`Rental Inquiry: ${fullName} (Move-in ${moveInDate})`);
+      const body = encodeURIComponent(text);
+      emailBtn.href = `mailto:samerpropertykc@gmail.com?subject=${subject}&body=${body}`;
+
+      outputPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    copyBtn.addEventListener("click", async function () {
+      try {
+        await navigator.clipboard.writeText(summaryOutput.textContent);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy Summary";
+        }, 2000);
+      } catch {
+        copyBtn.textContent = "Select summary above to copy";
+      }
+    });
+
+    clearBtn.addEventListener("click", function () {
+      outputPanel.style.display = "none";
+      ratioMsg.className = "ratio-pill";
+      ratioMsg.textContent = "";
+    });
+  </script>
+</body>
+</html>
+How to Hook It Up to Your Facebook Page Screen
+Save the code above as index.html.
+
+Host it on a free static site host (such as Netlify or GitHub Pages) so you have a live https:// URL.
+
+In your Action button modal on Facebook, select Add website link instead of Add contact form, click Next, and paste your intake page URL.
+
+Change const TARGET_RENT = 1850; inside the <script> tag to match your actual monthly rent so the income-to-rent indicator calculates accurately.
+
+Want to customize this intake page further?
+
+Add automatic email or Google Sheet logging
+
+Add property listing details & pet policy
+Skip to the latest Gemini result
